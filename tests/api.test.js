@@ -95,7 +95,9 @@ test("admin endpoints require admin and return stats", async () => {
   const stats = await adminAgent.get("/api/admin/stats");
   assert.equal(stats.status, 200);
   assert.ok(typeof stats.body.avgScore === "number");
-  assert.ok(stats.body.engagement);
+  assert.ok(stats.body.resumeAvailability);
+  assert.ok(typeof stats.body.resumeAvailability.ready === "number");
+  assert.ok(typeof stats.body.resumeAvailability.draft === "number");
   assert.ok(Array.isArray(stats.body.dropoff));
   assert.ok(Object.hasOwn(stats.body.buckets, "Medium"));
 });
