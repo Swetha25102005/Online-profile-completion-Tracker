@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Profile Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body auth-login-redesign" data-page="register">
+
+<main class="auth-shell" data-reveal="1" aria-labelledby="registerHeading">
+    <div class="auth-shell-top"></div>
+
+    <section class="auth-panel">
+        <h1 id="registerHeading">Sign up</h1>
+        <p class="auth-subtitle">Join the community and start tracking profile growth.</p>
+
+        <form id="registerForm" novalidate>
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" name="email" type="email" autocomplete="email" required>
+
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+
+            <button type="submit" class="auth-submit-btn">Sign up</button>
+            <p id="authMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <p class="link">
+            Already a member?
+            <a href="index.html">Sign in</a>
+        </p>
+    </section>
+</main>
+
+<script src="css/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-page="resume">
+<div class="dashboard">
+    <nav class="sidebar" data-reveal="1" aria-label="Sidebar navigation">
+        <h2>Profile Tracker</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Edit Profile</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="resume.html">Resume</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="admin.html">Admin</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="main">
+        <div class="header-row" data-reveal="1">
+            <div>
+                <h2>Resume</h2>
+                <p>Your resume preview is generated from your saved profile details.</p>
+            </div>
+            <p id="resumeMessage" class="form-message" aria-live="polite"></p>
+        </div>
+
+        <section class="section-card" data-reveal="2">
+            <div class="section-header"><h3>Resume Preview</h3></div>
+            <div id="resumeCard" class="resume-card-empty">No generated resume available yet.</div>
+        </section>
+    </main>
+</div>
+<script src="css/js/script.js"></script>
+</body>
+</html>

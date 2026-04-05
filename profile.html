@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-page="profile">
+
+<div class="dashboard">
+    <nav class="sidebar" data-reveal="1" aria-label="Sidebar navigation">
+        <h2>Profile Tracker</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Edit Profile</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="resume.html">Resume</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="main">
+        <div class="header-row" data-reveal="1">
+            <div>
+                <h2>Detailed Profile Builder</h2>
+                <p>Autosave is enabled. Your changes are protected.</p>
+            </div>
+            <p id="saveStatus" class="form-message" aria-live="polite"></p>
+        </div>
+
+        <section class="profile-progress-container" data-reveal="1">
+            <div class="profile-progress-card">
+                <h3>Profile Strength</h3>
+                <div class="progress-wrapper"><div id="profileProgressBar" class="profile-progress-bar"></div></div>
+                <p id="profilePercentText">0% Complete</p>
+
+                <h4>Section Completion</h4>
+                <ul id="sectionCompletion" class="status-list"></ul>
+            </div>
+        </section>
+
+        <section class="insight-grid" data-reveal="2">
+            <article class="profile-progress-card">
+                <h3>Suggested Roles</h3>
+                <ul id="roleSuggestionsList" class="insight-list"></ul>
+            </article>
+
+            <article class="profile-progress-card">
+                <h3>Recommended Industries</h3>
+                <ul id="industrySuggestionsList" class="insight-list"></ul>
+            </article>
+        </section>
+
+        <section class="section-card" data-reveal="2">
+            <div class="section-header">
+                <h3>HR / Peer Feedback</h3>
+            </div>
+            <p class="form-message">Use this feedback to improve your resume strength and profile quality.</p>
+            <div id="profileFeedbackList" class="generic-list"></div>
+        </section>
+
+        <form id="detailedProfileForm" class="modern-card" data-reveal="3" novalidate>
+            <section class="section-card">
+                <div class="section-header">
+                    <h3>Profile Photo</h3>
+                    <button class="edit-btn" type="button" data-save-profile>Save</button>
+                </div>
+
+                <div class="photo-upload">
+                    <img id="profilePreview" src="https://via.placeholder.com/160x160.png?text=Photo" class="avatar" alt="Profile image preview">
+                    <label for="photoInput">Upload Photo</label>
+                    <input type="file" id="photoInput" accept="image/*">
+                    <small class="form-message">Use a clear headshot image (max 250 KB).</small>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <div class="section-header">
+                    <h3>Personal Info</h3>
+                    <button class="edit-btn" type="button" data-save-profile>Save</button>
+                </div>
+
+                <div class="section-grid">
+                    <div>
+                        <label for="firstName">First Name</label>
+                        <input id="firstName" name="first_name" type="text">
+                    </div>
+                    <div>
+                        <label for="lastName">Last Name</label>
+                        <input id="lastName" name="last_name" type="text">
+                    </div>
+                    <div>
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="country">Country</label>
+                        <input id="country" name="country" type="text">
+                    </div>
+                    <div>
+                        <label for="language">Language</label>
+                        <input id="language" name="language" type="text">
+                    </div>
+                    <div>
+                        <label for="timeZone">Time Zone</label>
+                        <input id="timeZone" name="time_zone" type="text">
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <div class="section-header">
+                    <h3>Contact And Bio</h3>
+                    <button class="edit-btn" type="button" data-save-profile>Save</button>
+                </div>
+
+                <div class="section-grid">
+                    <div>
+                        <label for="phone">Phone *</label>
+                        <input id="phone" name="phone" type="text" aria-describedby="phoneError" required>
+                        <small id="phoneError" data-error-for="phone" class="field-error"></small>
+                    </div>
+
+                    <div>
+                        <label for="location">Location *</label>
+                        <input id="location" name="location" type="text" required>
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <label for="bio">Bio *</label>
+                    <textarea id="bio" name="bio" aria-describedby="bioError" required></textarea>
+                    <small id="bioError" data-error-for="bio" class="field-error"></small>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <label for="linkedin">LinkedIn / Portfolio URL (Optional)</label>
+                    <input id="linkedin" name="linkedin_url" type="url" aria-describedby="linkedinError">
+                    <small id="linkedinError" data-error-for="linkedin_url" class="field-error"></small>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <div class="section-header">
+                    <h3>Education</h3>
+                    <button class="edit-btn" type="button" data-save-profile>Save</button>
+                </div>
+
+                <div class="section-grid">
+                    <div>
+                        <label for="degree">Degree *</label>
+                        <input id="degree" name="degree" type="text" required>
+                    </div>
+
+                    <div>
+                        <label for="college">College *</label>
+                        <input id="college" name="college" type="text" required>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <div class="section-header">
+                    <h3>Skills</h3>
+                    <button class="edit-btn" type="button" data-save-profile>Save</button>
+                </div>
+
+                <label for="skillsInput">Skills *</label>
+                <input id="skillsInput" name="skills" type="text" placeholder="HTML, CSS, JavaScript, Java" required>
+                <small data-error-for="skills" class="field-error"></small>
+            </section>
+        </form>
+    </main>
+</div>
+
+<script src="css/js/script.js"></script>
+</body>
+</html>

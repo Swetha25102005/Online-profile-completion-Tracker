@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-page="dashboard">
+
+<div class="layout">
+    <nav class="sidebar" data-reveal="1" aria-label="Sidebar navigation">
+        <h2>Profile Tracker</h2>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="profile.html">Edit Profile</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="resume.html">Resume</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="admin.html">Admin</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="main-content">
+        <div class="header-row" data-reveal="1">
+            <div>
+                <h2>Welcome, <span id="welcomeName">User</span></h2>
+                <p id="currentDate">Today</p>
+            </div>
+            <p id="saveStatus" class="form-message" aria-live="polite"></p>
+        </div>
+
+        <section class="profile-progress-container" data-reveal="1" aria-label="Profile progress summary">
+            <div class="profile-progress-card">
+                <h3>Profile Strength</h3>
+                <div class="progress-wrapper"><div id="profileProgressBar" class="profile-progress-bar"></div></div>
+                <p id="profilePercentText">0% Complete</p>
+                <ul id="sectionCompletion" class="status-list"></ul>
+            </div>
+
+            <div class="profile-progress-card tips-card">
+                <h3>Next Best Actions</h3>
+                <ul id="nextActions" class="tips-list"></ul>
+            </div>
+        </section>
+
+        <section class="insight-grid" data-reveal="2" aria-label="Profile insights">
+            <article class="profile-progress-card">
+                <h3>Suggested Roles</h3>
+                <ul id="roleSuggestionsList" class="insight-list"></ul>
+            </article>
+
+            <article class="profile-progress-card">
+                <h3>Recommended Industries</h3>
+                <ul id="industrySuggestionsList" class="insight-list"></ul>
+            </article>
+
+            <article class="profile-progress-card">
+                <h3>Consistency Check</h3>
+                <ul id="consistencyList" class="insight-list"></ul>
+            </article>
+        </section>
+
+        <section class="profile-card" data-reveal="3" aria-labelledby="quickEditHeading">
+            <div class="profile-header">
+                <div class="user-info">
+                    <div class="photo-upload">
+                        <img id="profilePreview" src="https://via.placeholder.com/120" class="avatar" alt="Profile image preview">
+                        <label for="photoInput" class="sr-only">Upload profile image</label>
+                        <input type="file" id="photoInput" accept="image/*">
+                    </div>
+
+                    <div>
+                        <p id="quickProfileName" class="quick-profile-name">User</p>
+                        <p id="accountEmail">account@email.com</p>
+                    </div>
+                </div>
+
+                <button id="saveDashboardProfile" class="edit-btn" type="button">Save</button>
+            </div>
+
+            <form id="dashboardProfileForm" class="form-grid" novalidate>
+                <div>
+                    <label for="dashFirstName">First Name</label>
+                    <input id="dashFirstName" name="first_name" type="text">
+                </div>
+
+                <div>
+                    <label for="dashLastName">Last Name</label>
+                    <input id="dashLastName" name="last_name" type="text">
+                </div>
+
+                <div>
+                    <label for="dashGender">Gender</label>
+                    <select id="dashGender" name="gender">
+                        <option value="">Select Gender</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="dashCountry">Country</label>
+                    <select id="dashCountry" name="country">
+                        <option value="">Select Country</option>
+                        <option>India</option>
+                        <option>USA</option>
+                        <option>UK</option>
+                        <option>Canada</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="dashLanguage">Language</label>
+                    <select id="dashLanguage" name="language">
+                        <option value="">Select Language</option>
+                        <option>English</option>
+                        <option>Hindi</option>
+                        <option>Tamil</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="dashTimeZone">Time Zone</label>
+                    <select id="dashTimeZone" name="time_zone">
+                        <option value="">Select Time Zone</option>
+                        <option>IST</option>
+                        <option>GMT</option>
+                        <option>PST</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <section class="section-card" data-reveal="3" aria-label="My resume preview">
+            <div class="section-header">
+                <h3>My Resume</h3>
+                <a href="resume.html" class="edit-btn">Open Full Resume</a>
+            </div>
+            <div id="dashboardResumePreview" class="resume-card-empty">Loading your resume preview...</div>
+        </section>
+    </main>
+</div>
+
+<script src="css/js/script.js"></script>
+</body>
+</html>

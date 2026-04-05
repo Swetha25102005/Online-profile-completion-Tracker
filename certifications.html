@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-page="certifications">
+<div class="dashboard">
+    <nav class="sidebar" data-reveal="1" aria-label="Sidebar navigation">
+        <h2>Profile Tracker</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Edit Profile</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="resume.html">Resume</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="admin.html">Admin</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="main">
+        <div class="header-row" data-reveal="1">
+            <div>
+                <h2>Certifications</h2>
+                <p>Track certificate name, issuer, and completion date.</p>
+            </div>
+            <p id="certificationsMessage" class="form-message" aria-live="polite"></p>
+        </div>
+
+        <section class="section-card" data-reveal="1">
+            <div class="section-header">
+                <h3>Add Certification</h3>
+                <button class="edit-btn" type="submit" form="certificationsForm">Add</button>
+            </div>
+            <form id="certificationsForm" class="modern-card" novalidate>
+                <div class="section-grid">
+                    <div>
+                        <label for="certName">Certificate Name *</label>
+                        <input id="certName" name="name" type="text" required>
+                    </div>
+                    <div>
+                        <label for="certIssuer">Issuer *</label>
+                        <input id="certIssuer" name="issuer" type="text" required>
+                    </div>
+                    <div>
+                        <label for="certDate">Completion Date *</label>
+                        <input id="certDate" name="completion_date" type="date" required>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="section-card" data-reveal="2">
+            <div class="section-header"><h3>Saved Certifications</h3></div>
+            <div id="certificationsList" class="generic-list"></div>
+        </section>
+    </main>
+</div>
+<script src="css/js/script.js"></script>
+</body>
+</html>

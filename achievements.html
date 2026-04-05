@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-page="achievements">
+<div class="dashboard">
+    <nav class="sidebar" data-reveal="1" aria-label="Sidebar navigation">
+        <h2>Profile Tracker</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Edit Profile</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="resume.html">Resume</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="admin.html">Admin</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="main">
+        <div class="header-row" data-reveal="1">
+            <div>
+                <h2>Achievements</h2>
+                <p>Capture awards, rankings, hackathons, and recognitions.</p>
+            </div>
+            <p id="achievementsMessage" class="form-message" aria-live="polite"></p>
+        </div>
+
+        <section class="section-card" data-reveal="1">
+            <div class="section-header">
+                <h3>Add Achievement</h3>
+                <button class="edit-btn" type="submit" form="achievementsForm">Add</button>
+            </div>
+            <form id="achievementsForm" class="modern-card" novalidate>
+                <div class="section-grid">
+                    <div>
+                        <label for="achievementTitle">Title *</label>
+                        <input id="achievementTitle" name="title" type="text" required>
+                    </div>
+                    <div>
+                        <label for="achievementCategory">Category</label>
+                        <input id="achievementCategory" name="category" type="text" placeholder="Hackathon, Award, Ranking">
+                    </div>
+                </div>
+                <div>
+                    <label for="achievementDescription">Description</label>
+                    <textarea id="achievementDescription" name="description"></textarea>
+                </div>
+            </form>
+        </section>
+
+        <section class="section-card" data-reveal="2">
+            <div class="section-header"><h3>Saved Achievements</h3></div>
+            <div id="achievementsList" class="generic-list"></div>
+        </section>
+    </main>
+</div>
+<script src="css/js/script.js"></script>
+</body>
+</html>

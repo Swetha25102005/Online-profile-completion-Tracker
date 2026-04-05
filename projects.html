@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-page="projects">
+<div class="dashboard">
+    <nav class="sidebar" data-reveal="1" aria-label="Sidebar navigation">
+        <h2>Profile Tracker</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Edit Profile</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="resume.html">Resume</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="admin.html">Admin</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="main">
+        <div class="header-row" data-reveal="1">
+            <div>
+                <h2>Projects</h2>
+                <p>Add project title, tech stack, links, and measurable impact.</p>
+            </div>
+            <p id="projectsMessage" class="form-message" aria-live="polite"></p>
+        </div>
+
+        <section class="section-card" data-reveal="1">
+            <div class="section-header">
+                <h3>Add Project</h3>
+                <button class="edit-btn" type="submit" form="projectsForm">Add</button>
+            </div>
+            <form id="projectsForm" class="modern-card" novalidate>
+                <div class="section-grid">
+                    <div>
+                        <label for="projectTitle">Project Title *</label>
+                        <input id="projectTitle" name="title" type="text" required>
+                    </div>
+                    <div>
+                        <label for="projectTech">Tech Stack *</label>
+                        <input id="projectTech" name="tech_stack" type="text" placeholder="React, Node.js, SQLite" required>
+                    </div>
+                    <div>
+                        <label for="projectGithub">GitHub URL</label>
+                        <input id="projectGithub" name="github_url" type="url" placeholder="https://github.com/...">
+                    </div>
+                    <div>
+                        <label for="projectDemo">Demo URL</label>
+                        <input id="projectDemo" name="demo_url" type="url" placeholder="https://...">
+                    </div>
+                </div>
+                <div>
+                    <label for="projectImpact">Impact</label>
+                    <textarea id="projectImpact" name="impact" placeholder="Describe outcome and metrics"></textarea>
+                </div>
+            </form>
+        </section>
+
+        <section class="section-card" data-reveal="2">
+            <div class="section-header"><h3>Saved Projects</h3></div>
+            <div id="projectsList" class="generic-list"></div>
+        </section>
+    </main>
+</div>
+<script src="css/js/script.js"></script>
+</body>
+</html>

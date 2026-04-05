@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-page="admin">
+
+<div class="dashboard">
+    <nav class="sidebar" data-reveal="1" aria-label="Sidebar navigation">
+        <h2>Resume Admin</h2>
+        <a href="admin.html">User Resume Strength</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="main">
+        <div class="header-row" data-reveal="1">
+            <div>
+                <h1>All User Profiles</h1>
+                <p>Track profile performance, analyze completion trends, and generate reporting insights.</p>
+            </div>
+            <button id="downloadCsv" class="edit-btn" type="button">Export CSV</button>
+        </div>
+
+        <section class="admin-stats" data-reveal="1" aria-label="Admin stats">
+            <article class="stat-card"><h3>Total Users</h3><p id="totalUsers">0</p></article>
+            <article class="stat-card"><h3>Avg Resume Strength</h3><p id="avgScore">0%</p></article>
+            <article class="stat-card"><h3>Weak</h3><p id="weakCount">0</p></article>
+            <article class="stat-card"><h3>Moderate</h3><p id="midCount">0</p></article>
+            <article class="stat-card"><h3>Strong</h3><p id="strongCount">0</p></article>
+            <article class="stat-card"><h3>Resume Ready</h3><p id="readyResumes">0</p></article>
+            <article class="stat-card"><h3>Resume Draft</h3><p id="draftResumes">0</p></article>
+        </section>
+
+        <section class="section-card" data-reveal="2">
+            <div class="admin-controls" role="group" aria-label="User filters">
+                <input id="adminSearch" type="text" placeholder="Search name/email/status">
+                <select id="adminStrength">
+                    <option value="">Strength: All</option>
+                    <option value="weak">Weak</option>
+                    <option value="medium">Medium</option>
+                    <option value="strong">Strong</option>
+                </select>
+            </div>
+
+            <table aria-label="User completion table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Skills</th>
+                        <th>Experience</th>
+                        <th>Resume Strength</th>
+                        <th>Resume</th>
+                    </tr>
+                </thead>
+                <tbody id="adminRows"></tbody>
+            </table>
+        </section>
+
+        <section class="section-card" data-reveal="3">
+            <div class="section-header">
+                <h3>HR Resume Viewer</h3>
+            </div>
+            <div class="admin-controls" role="group" aria-label="HR resume selector">
+                <select id="hrResumeUserSelect"></select>
+                <button id="loadHrResumeBtn" class="edit-btn" type="button">View Resume</button>
+                <button id="downloadHrResumeBtn" class="edit-btn" type="button" disabled>Download Resume</button>
+            </div>
+            <p id="hrResumeHint" class="form-message">Select a user and click <strong>View Resume</strong> to load their resume here.</p>
+            <p id="hrResumeViewerMessage" class="form-message" aria-live="polite"></p>
+            <div id="hrResumeViewer" class="resume-card-empty">No resume selected.</div>
+        </section>
+
+        <section class="section-card" data-reveal="3">
+            <div class="section-header">
+                <h3>Resume Feedback (HR / Peer)</h3>
+            </div>
+            <form id="adminFeedbackForm" class="form-grid" novalidate>
+                <div>
+                    <label for="feedbackUserId">User</label>
+                    <select id="feedbackUserId" name="user_id" required></select>
+                </div>
+                <div>
+                    <label for="feedbackReviewerName">Reviewer Name</label>
+                    <input id="feedbackReviewerName" name="reviewer_name" type="text" required>
+                </div>
+                <div>
+                    <label for="feedbackReviewerRole">Reviewer Role</label>
+                    <select id="feedbackReviewerRole" name="reviewer_role" required>
+                        <option value="HR">HR</option>
+                        <option value="Peer">Peer</option>
+                        <option value="Mentor">Mentor</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="feedbackRating">Rating (1-5)</label>
+                    <input id="feedbackRating" name="rating" type="number" min="1" max="5" required>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label for="feedbackComment">Comment</label>
+                    <textarea id="feedbackComment" name="comment" required></textarea>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <button class="edit-btn" type="submit">Submit Feedback</button>
+                    <p id="adminFeedbackMessage" class="form-message" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script src="css/js/script.js"></script>
+</body>
+</html>

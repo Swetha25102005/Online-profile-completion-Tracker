@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Profile Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body auth-login-redesign" data-page="login">
+
+<main class="auth-shell" data-reveal="1" aria-labelledby="loginHeading">
+    <div class="auth-shell-top"></div>
+
+    <section class="auth-panel">
+        <div class="auth-logo">🧾</div>
+        <h1 id="loginHeading">Profile Tracker 🚀</h1>
+        <p class="auth-subtitle">Sign in to track profile strength and get resume insights.</p>
+
+        <form id="loginForm" novalidate>
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+
+            <label for="loginPassword">Password</label>
+            <div class="password-field-wrap">
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+                <button type="button" class="password-eye-btn" id="toggleLoginPassword" aria-label="Show password">👁️</button>
+            </div>
+
+            <p class="forgot-link-wrap"><a href="forgot-password.html" class="forgot-link">Forgot password</a></p>
+
+            <button type="submit" class="auth-submit-btn">Sign In</button>
+            <p id="authMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <p class="link">Don't have an account?
+            <a href="register.html">Sign Up</a>
+        </p>
+
+        <p class="note">Admin demo: <strong>admin@tracker.com</strong> / <strong>Admin@123</strong></p>
+    </section>
+</main>
+<script src="css/js/script.js"></script>
+</body>
+</html>

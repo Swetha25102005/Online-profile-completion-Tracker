@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body" data-page="experience">
+
+<div class="dashboard">
+    <nav class="sidebar" data-reveal="1" aria-label="Sidebar navigation">
+        <h2>Profile Tracker</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Edit Profile</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="resume.html">Resume</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="admin.html">Admin</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="main">
+        <div class="header-row" data-reveal="1">
+            <div>
+                <h2>Experience</h2>
+                <p>Add internships, jobs, and role summaries.</p>
+            </div>
+            <p id="experienceMessage" class="form-message" aria-live="polite"></p>
+        </div>
+
+        <section class="section-card" data-reveal="1">
+            <div class="section-header">
+                <h3>Add New Experience</h3>
+                <button class="edit-btn" id="saveExperienceBtn" type="submit" form="experienceForm">Add</button>
+            </div>
+
+            <form id="experienceForm" class="modern-card" novalidate>
+                <div class="section-grid">
+                    <div>
+                        <label for="expRole">Role *</label>
+                        <input id="expRole" name="role" type="text" required>
+                    </div>
+                    <div>
+                        <label for="expCompany">Company *</label>
+                        <input id="expCompany" name="company" type="text" required>
+                    </div>
+                    <div>
+                        <label for="expStartDate">Start Date *</label>
+                        <input id="expStartDate" name="start_date" type="date" required>
+                    </div>
+                    <div>
+                        <label for="expEndDate">End Date</label>
+                        <input id="expEndDate" name="end_date" type="date">
+                    </div>
+                </div>
+
+                <div class="experience-check">
+                    <input id="expCurrent" name="is_current" type="checkbox">
+                    <label for="expCurrent">I currently work here</label>
+                </div>
+
+                <div>
+                    <label for="expDescription">Description</label>
+                    <textarea id="expDescription" name="description" placeholder="Summarize responsibilities and impact"></textarea>
+                </div>
+            </form>
+        </section>
+
+        <section class="section-card" data-reveal="2">
+            <div class="section-header">
+                <h3>Saved Experience</h3>
+            </div>
+            <div id="experienceList" class="experience-list"></div>
+        </section>
+    </main>
+</div>
+
+<script src="css/js/script.js"></script>
+</body>
+</html>
