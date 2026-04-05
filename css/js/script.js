@@ -1,9 +1,5 @@
 const state = {
-  apiBase:
-    window.location.protocol === "file:" ||
-    window.location.port !== "3000"
-      ? "http://localhost:3000"
-      : "",
+  apiBase: window.location.protocol === "file:" ? "http://localhost:3000" : "",
   csrfToken: "",
   authToken: localStorage.getItem("auth_token") || "",
   user: null,
