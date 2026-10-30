@@ -21,6 +21,9 @@ A full-stack profile tracker with real authentication, weighted completion scori
   - input sanitization (`xss`) + schema validation (`zod`)
 - Accessibility improvements (semantic regions, labels, `aria-live`, invalid states).
 - CI workflow and automated API tests.
+- https://online-profile-completion-tracker.onrender.com
+
+
 
 ## Default Admin
 
